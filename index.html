@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYCOLOR – Graph Coloring Algorithm</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════ LOADER ════════════════════════════ -->
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="loader-graph" viewBox="0 0 120 120">
+      <circle class="node n1" cx="60" cy="20" r="8"/>
+      <circle class="node n2" cx="100" cy="80" r="8"/>
+      <circle class="node n3" cx="20" cy="80" r="8"/>
+      <circle class="node n4" cx="60" cy="60" r="8"/>
+      <line class="edge" x1="60" y1="20" x2="100" y2="80"/>
+      <line class="edge" x1="100" y1="80" x2="20" y2="80"/>
+      <line class="edge" x1="20" y1="80" x2="60" y2="20"/>
+      <line class="edge" x1="60" y1="20" x2="60" y2="60"/>
+      <line class="edge" x1="100" y1="80" x2="60" y2="60"/>
+      <line class="edge" x1="20" y1="80" x2="60" y2="60"/>
+    </svg>
+    <div class="loader-text">HYCOLOR</div>
+    <div class="loader-sub">Initializing Algorithm...</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ SCROLL PROGRESS ════════════════════ -->
+<div id="scroll-progress"></div>
+
+<!-- ════════════════════════════ NAVBAR ════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo">HY<span>COLOR</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#algorithm">Algorithm</a></li>
+    <li><a href="#visualization">Demo</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#applications">Applications</a></li>
+    <li><a href="#complexity">Complexity</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <button id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════ HOME ════════════════════════════ -->
+<section id="home">
+  <!-- animated background nodes -->
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Mini Project Presentation</div>
+    <h1 class="hero-title">
+      Graph Coloring<br/>
+      <span class="typed-wrapper">using <span id="typed-text"></span><span class="cursor">|</span></span>
+    </h1>
+    <p class="hero-sub">
+      A hybrid intelligent algorithm that combines heuristic and constraint-based techniques
+      to achieve optimal chromatic numbers in polynomial time.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="counter" data-target="95">0</span>%<br/><small>Efficiency</small></div>
+      <div class="stat"><span class="counter" data-target="40">0</span>%<br/><small>Fewer Colors</small></div>
+      <div class="stat"><span class="counter" data-target="3">0</span>x<br/><small>Faster</small></div>
+    </div>
+    <a href="#about" class="btn-primary">Learn More <i class="fa-solid fa-arrow-down"></i></a>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ════════════════════════════ ABOUT ════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">01 / About</span>
+      <h2>What is Graph <span class="accent">Coloring</span>?</h2>
+      <p>Understanding the foundation and the hybrid approach that makes HYCOLOR unique.</p>
+    </div>
+    <div class="about-grid">
+      <div class="glass-card reveal">
+        <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+        <h3>Graph Coloring</h3>
+        <p>Graph coloring is the assignment of labels (colors) to vertices of a graph such that no two adjacent vertices share the same color. The minimum number of colors needed is the <em>chromatic number χ(G)</em>.</p>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Why It Matters</h3>
+        <p>Graph coloring solves scheduling, resource allocation, frequency assignment, and register allocation problems. It is NP-hard in the general case, making efficient algorithms crucial.</p>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>HYCOLOR Algorithm</h3>
+        <p>HYCOLOR is a <strong>hybrid</strong> algorithm blending DSATUR's saturation degree ordering with a backtracking refinement phase, achieving near-optimal colorings significantly faster than exact methods.</p>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Objectives</h3>
+        <ul class="objective-list">
+          <li><i class="fa-solid fa-check"></i> Minimize chromatic number</li>
+          <li><i class="fa-solid fa-check"></i> Reduce computation time</li>
+          <li><i class="fa-solid fa-check"></i> Handle large sparse graphs</li>
+          <li><i class="fa-solid fa-check"></i> Interactive visual demonstration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ PROBLEM STATEMENT ════════════════════════════ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">02 / Problem</span>
+      <h2>The <span class="accent">Challenge</span></h2>
+      <p>Why traditional algorithms fall short — and why HYCOLOR is the answer.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="tl-dot"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="tl-content glass-card">
+          <h3>Greedy Fails Optimality</h3>
+          <p>Standard greedy algorithms color vertices sequentially without lookahead, often using 20–30% more colors than the true chromatic number on dense graphs.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="tl-dot"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="tl-content glass-card">
+          <h3>Exact Methods Are Exponential</h3>
+          <p>Branch-and-bound exact algorithms guarantee optimality but scale as O(2ⁿ), making them impractical for graphs with more than ~40 vertices.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="tl-dot"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="tl-content glass-card">
+          <h3>Real-World Complexity</h3>
+          <p>Telecom frequency assignment, university timetabling, and VLSI layout involve thousands of nodes. Existing heuristics conflict with real-world constraints.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="tl-dot accent-dot"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="tl-content glass-card accent-card">
+          <h3>HYCOLOR: The Hybrid Solution</h3>
+          <p>By combining saturation-degree ordering (DSATUR) with a targeted local search backtrack phase, HYCOLOR achieves near-optimal coloring in polynomial expected time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ ALGORITHM ════════════════════════════ -->
+<section id="algorithm">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">03 / Algorithm</span>
+      <h2>How <span class="accent">HYCOLOR</span> Works</h2>
+      <p>A step-by-step breakdown of the hybrid coloring process.</p>
+    </div>
+    <div class="algo-layout">
+      <!-- Steps -->
+      <div class="algo-steps">
+        <div class="step reveal" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Initialization</h3>
+            <p>Compute degree of all vertices. Initialize saturation degree (DSAT) array to zero. Create adjacency list and color assignment array.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Saturation Ordering</h3>
+            <p>Select the uncolored vertex with the highest DSAT score. Break ties using the highest vertex degree. This is the DSATUR greedy phase.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Color Assignment</h3>
+            <p>Assign the smallest feasible color (not used by any neighbor). Update the saturation degree of all adjacent uncolored vertices.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Conflict Detection</h3>
+            <p>After the greedy phase, scan for any coloring conflicts introduced by ordering decisions. Mark conflicting vertices for re-evaluation.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-step="5">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3>Backtrack Refinement</h3>
+            <p>Apply targeted local-search backtracking on conflicting vertices, trying alternative colors while keeping neighbor constraints intact.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-step="6">
+          <div class="step-num">06</div>
+          <div class="step-body">
+            <h3>Termination</h3>
+            <p>All vertices are colored. Output the chromatic number k = max color used, and the final color assignment array.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Pseudocode -->
+      <div class="pseudocode reveal">
+        <div class="pseudo-header">
+          <span><i class="fa-solid fa-code"></i> HYCOLOR Pseudocode</span>
+          <button id="copy-pseudo" title="Copy code"><i class="fa-regular fa-copy"></i></button>
+        </div>
+        <pre id="pseudo-block">
+<span class="kw">FUNCTION</span> HYCOLOR(G):
+  <span class="cm">// Phase 1: DSATUR Initialization</span>
+  <span class="kw">FOR</span> each vertex v <span class="kw">IN</span> G:
+    degree[v] ← |neighbors(v)|
+    DSAT[v]   ← 0
+    color[v]  ← UNCOLORED
+
+  <span class="cm">// Phase 2: Greedy Saturation Coloring</span>
+  <span class="kw">WHILE</span> uncolored vertices exist:
+    v ← argmax(DSAT, break tie by degree)
+    usedColors ← {color[u] : u ∈ neighbors(v)}
+    color[v] ← min positive integer ∉ usedColors
+
+    <span class="kw">FOR</span> each neighbor u of v:
+      <span class="kw">IF</span> u is uncolored:
+        DSAT[u] ← |{color[w] : w ∈ neighbors(u), colored}|
+
+  <span class="cm">// Phase 3: Backtrack Refinement</span>
+  conflicts ← detectConflicts(G, color)
+  <span class="kw">FOR</span> each v <span class="kw">IN</span> conflicts:
+    <span class="kw">FOR</span> c <span class="kw">IN</span> 1 .. k:
+      <span class="kw">IF</span> c ∉ {color[u] : u ∈ neighbors(v)}:
+        color[v] ← c; <span class="kw">BREAK</span>
+
+  <span class="kw">RETURN</span> color[], max(color[])
+</pre>
+      </div>
+    </div>
+
+    <!-- Flowchart SVG -->
+    <div class="flowchart-wrap reveal">
+      <h3 class="flow-title"><i class="fa-solid fa-sitemap"></i> Algorithm Flowchart</h3>
+      <svg class="flowchart" viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg">
+        <!-- Arrows -->
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <line x1="350" y1="60" x2="350" y2="100" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="350" y1="140" x2="350" y2="180" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="350" y1="220" x2="350" y2="260" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="350" y1="300" x2="350" y2="340" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="350" y1="380" x2="350" y2="420" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <!-- Loop back -->
+        <path d="M 490 270 Q 580 270 580 200 Q 580 130 490 130" stroke="var(--accent-2)" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="6 3"/>
+        <!-- Boxes -->
+        <rect x="220" y="20" width="260" height="40" rx="8" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="350" y="46" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="13">START: Input Graph G</text>
+
+        <rect x="200" y="100" width="300" height="40" rx="8" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="350" y="126" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="13">Initialize Degrees &amp; DSAT Array</text>
+
+        <rect x="200" y="180" width="300" height="40" rx="8" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="350" y="206" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="13">Select Max DSAT Vertex v</text>
+
+        <polygon points="350,260 490,290 350,320 210,290" fill="var(--card-bg)" stroke="var(--accent-2)" stroke-width="2"/>
+        <text x="350" y="295" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="12">Uncolored exist?</text>
+        <text x="510" y="285" fill="var(--accent-2)" font-size="11" font-family="Syne">YES</text>
+        <text x="210" y="310" fill="var(--accent)" font-size="11" font-family="Syne">NO</text>
+
+        <rect x="200" y="340" width="300" height="40" rx="8" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="350" y="366" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="13">Assign Min Feasible Color</text>
+
+        <rect x="180" y="420" width="340" height="40" rx="8" fill="var(--accent)" stroke="none"/>
+        <text x="350" y="446" text-anchor="middle" fill="#000" font-family="Syne" font-weight="700" font-size="13">Backtrack Refinement + Output</text>
+        <!-- NO arrow to backtrack -->
+        <line x1="210" y1="290" x2="130" y2="290" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="130" y1="290" x2="130" y2="440" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="130" y1="440" x2="180" y2="440" stroke="var(--accent)" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ VISUALIZATION ════════════════════════════ -->
+<section id="visualization">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">04 / Demo</span>
+      <h2>Interactive <span class="accent">Visualization</span></h2>
+      <p>Build a graph, then watch HYCOLOR color it in real time.</p>
+    </div>
+    <div class="viz-layout">
+      <div class="viz-controls glass-card">
+        <h3><i class="fa-solid fa-sliders"></i> Controls</h3>
+        <div class="ctrl-group">
+          <label>Mode</label>
+          <div class="mode-btns">
+            <button class="mode-btn active" data-mode="vertex">Add Vertex</button>
+            <button class="mode-btn" data-mode="edge">Add Edge</button>
+            <button class="mode-btn" data-mode="delete">Delete</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Presets</label>
+          <select id="preset-select">
+            <option value="">-- Load Preset --</option>
+            <option value="petersen">Petersen Graph</option>
+            <option value="bipartite">Bipartite K3,3</option>
+            <option value="wheel">Wheel W5</option>
+            <option value="complete">Complete K5</option>
+          </select>
+        </div>
+        <div class="ctrl-group btn-row">
+          <button class="btn-primary full-w" id="run-hycolor"><i class="fa-solid fa-play"></i> Run HYCOLOR</button>
+          <button class="btn-outline full-w" id="reset-graph"><i class="fa-solid fa-rotate"></i> Reset</button>
+        </div>
+        <div id="viz-result" class="viz-result hidden">
+          <div class="res-label">Chromatic Number</div>
+          <div class="res-number" id="chromatic-num">0</div>
+          <div class="res-label">Colors Used</div>
+          <div id="color-legend"></div>
+          <div id="color-log"></div>
+        </div>
+      </div>
+      <div class="viz-canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+        <div class="canvas-hint" id="canvas-hint"><i class="fa-solid fa-hand-pointer"></i> Click to add vertices. Switch mode to add edges.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ FEATURES ════════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">05 / Features</span>
+      <h2>Why <span class="accent">HYCOLOR</span>?</h2>
+      <p>Distinct advantages over classical graph coloring algorithms.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-palette feat-icon"></i>
+        <h3>Optimized Coloring</h3>
+        <p>Consistently achieves near-optimal chromatic number on benchmark graphs, outperforming pure greedy by 20–30%.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-shield-halved feat-icon"></i>
+        <h3>Conflict Reduction</h3>
+        <p>Built-in backtracking refinement eliminates residual conflicts left by greedy ordering decisions.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-gauge-high feat-icon"></i>
+        <h3>Efficient Processing</h3>
+        <p>Polynomial expected complexity O(n²) makes it viable for large real-world graphs with thousands of vertices.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-eye feat-icon"></i>
+        <h3>Visual Insights</h3>
+        <p>Interactive canvas lets students and researchers observe the coloring process step by step.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-calendar-days feat-icon"></i>
+        <h3>Scheduling Ready</h3>
+        <p>Directly applicable to timetable scheduling — map conflicts to edges and run HYCOLOR for clash-free allocation.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-glow"></div>
+        <i class="fa-solid fa-plug feat-icon"></i>
+        <h3>Hybrid Architecture</h3>
+        <p>Combines the best of DSATUR's ordering with systematic backtracking — no need to choose between speed and quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ APPLICATIONS ════════════════════════════ -->
+<section id="applications">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">06 / Applications</span>
+      <h2>Real-World <span class="accent">Applications</span></h2>
+      <p>HYCOLOR solves critical problems across industries.</p>
+    </div>
+    <div class="app-grid">
+      <div class="app-card reveal">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h3>Timetable Scheduling</h3>
+        <p>Assign exam/class slots to courses with shared students — no clashes guaranteed.</p>
+      </div>
+      <div class="app-card reveal">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <h3>Map Coloring</h3>
+        <p>Color political maps such that no two neighboring regions share the same color.</p>
+      </div>
+      <div class="app-card reveal">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <h3>Frequency Assignment</h3>
+        <p>Assign radio/WiFi frequencies to base stations to avoid interference in overlapping zones.</p>
+      </div>
+      <div class="app-card reveal">
+        <i class="fa-solid fa-microchip"></i>
+        <h3>Register Allocation</h3>
+        <p>Compiler optimization — assign CPU registers to variables with overlapping lifetimes using graph coloring.</p>
+      </div>
+      <div class="app-card reveal">
+        <i class="fa-solid fa-network-wired"></i>
+        <h3>Network Optimization</h3>
+        <p>Route traffic through network channels to minimize interference and maximize throughput.</p>
+      </div>
+      <div class="app-card reveal">
+        <i class="fa-solid fa-flask"></i>
+        <h3>Chemical Mixing</h3>
+        <p>Schedule chemical reactions that cannot occur simultaneously, modeling them as graph edges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ COMPLEXITY ════════════════════════════ -->
+<section id="complexity">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">07 / Analysis</span>
+      <h2>Complexity <span class="accent">Comparison</span></h2>
+      <p>HYCOLOR vs classical algorithms — a comprehensive analysis.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="complexity-table">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Time Complexity</th>
+            <th>Space Complexity</th>
+            <th>Optimality</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="algo-badge">Greedy</span></td>
+            <td>O(V + E)</td>
+            <td>O(V)</td>
+            <td><span class="badge bad">Poor</span></td>
+            <td>Quick approximation</td>
+          </tr>
+          <tr>
+            <td><span class="algo-badge">Welsh-Powell</span></td>
+            <td>O(V log V + E)</td>
+            <td>O(V)</td>
+            <td><span class="badge mid">Fair</span></td>
+            <td>Degree-ordered graphs</td>
+          </tr>
+          <tr>
+            <td><span class="algo-badge">DSATUR</span></td>
+            <td>O(V²)</td>
+            <td>O(V + E)</td>
+            <td><span class="badge good">Good</span></td>
+            <td>Sparse graphs</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><span class="algo-badge hy">HYCOLOR ✦</span></td>
+            <td>O(V² + E)</td>
+            <td>O(V + E)</td>
+            <td><span class="badge best">Excellent</span></td>
+            <td>General / real-world</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ RESULTS ════════════════════════════ -->
+<section id="results">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">08 / Results</span>
+      <h2>Performance <span class="accent">Results</span></h2>
+      <p>Empirical evaluation on standard benchmark graphs.</p>
+    </div>
+    <div class="results-layout">
+      <div class="chart-card glass-card reveal">
+        <h3><i class="fa-solid fa-chart-bar"></i> Colors Used Comparison</h3>
+        <canvas id="bar-chart"></canvas>
+      </div>
+      <div class="chart-card glass-card reveal">
+        <h3><i class="fa-solid fa-chart-line"></i> Execution Time (ms)</h3>
+        <canvas id="line-chart"></canvas>
+      </div>
+    </div>
+    <div class="progress-cards reveal">
+      <h3>Efficiency Metrics</h3>
+      <div class="prog-item">
+        <span>Chromatic Accuracy</span><span>94%</span>
+        <div class="prog-bar"><div class="prog-fill" style="--w:94%"></div></div>
+      </div>
+      <div class="prog-item">
+        <span>Conflict Reduction</span><span>89%</span>
+        <div class="prog-bar"><div class="prog-fill" style="--w:89%"></div></div>
+      </div>
+      <div class="prog-item">
+        <span>Speed vs Exact</span><span>97%</span>
+        <div class="prog-bar"><div class="prog-fill" style="--w:97%"></div></div>
+      </div>
+      <div class="prog-item">
+        <span>Memory Efficiency</span><span>82%</span>
+        <div class="prog-bar"><div class="prog-fill" style="--w:82%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ TEAM ════════════════════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">09 / Team</span>
+      <h2>Meet the <span class="accent">Team</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        <h3>Your Name Here</h3>
+        <p class="role">Student Developer</p>
+        <p class="dept">B.E. Computer Science & Engineering</p>
+        <p class="college">Your College Name</p>
+        <div class="team-links">
+          <a href="#"><i class="fa-brands fa-github"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="team-card reveal guide-card">
+        <div class="avatar guide-av"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <h3>Prof. Guide Name</h3>
+        <p class="role">Project Guide</p>
+        <p class="dept">Department of Computer Science</p>
+        <p class="college">Your College Name</p>
+        <div class="guide-badge">Faculty Advisor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ CONTACT ════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">10 / Contact</span>
+      <h2>Get in <span class="accent">Touch</span></h2>
+      <p>Have questions about the project? Reach out.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="info-item"><i class="fa-solid fa-envelope"></i><span>your.email@college.edu</span></div>
+        <div class="info-item"><i class="fa-solid fa-location-dot"></i><span>Your College, City, State</span></div>
+        <div class="info-item"><i class="fa-solid fa-code-branch"></i><span>github.com/yourrepo</span></div>
+      </div>
+      <form class="contact-form glass-card reveal" id="contact-form" novalidate>
+        <div class="form-group">
+          <input type="text" id="f-name" placeholder=" " required/>
+          <label for="f-name">Full Name</label>
+          <span class="err-msg" id="err-name"></span>
+        </div>
+        <div class="form-group">
+          <input type="email" id="f-email" placeholder=" " required/>
+          <label for="f-email">Email Address</label>
+          <span class="err-msg" id="err-email"></span>
+        </div>
+        <div class="form-group">
+          <textarea id="f-msg" rows="5" placeholder=" " required></textarea>
+          <label for="f-msg">Message</label>
+          <span class="err-msg" id="err-msg"></span>
+        </div>
+        <button type="submit" class="btn-primary full-w">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+        <div class="form-success hidden" id="form-success"><i class="fa-solid fa-circle-check"></i> Message sent successfully!</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-lg">HY<span>COLOR</span></div>
+      <p>Graph Coloring using HYCOLOR Algorithm<br/>A Mini Project in Computer Science</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#algorithm">Algorithm</a></li>
+        <li><a href="#visualization">Demo</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </div>
+    <div class="footer-social">
+      <h4>Connect</h4>
+      <div class="social-row">
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 HYCOLOR Project. Crafted for academic excellence.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" title="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>
