@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Hall Seating Management System — Project Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            cursor: default;
+        }
+
+        /* ========== SLIDE CONTAINER ========== */
+        .presentation { position: relative; width: 100vw; height: 100vh; }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            padding: 50px 70px 40px;
+            background: linear-gradient(135deg, #0f1629 0%, #1a1f3a 50%, #0d1222 100%);
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========== TOP BAR ========== */
+        .slide-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .college-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.7rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .college-logo {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .college-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .dept-label {
+            font-size: 0.65rem;
+            color: #3b82f6;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ========== FOOTER (HIDDEN) ========== */
+        .slide-footer {
+            display: none;
+        }
+
+        .slide-number {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 28px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #e2e8f0, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-subtitle {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 24px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: #93c5fd;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        /* ========== TITLE SLIDE (1) ========== */
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(59, 130, 246, 0.08), transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(99, 102, 241, 0.06), transparent 60%),
+                linear-gradient(135deg, #0f1629, #1a1f3a, #0d1222);
+        }
+
+        .title-slide .college-name {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .title-slide .dept-name {
+            font-size: 0.75rem;
+            color: #3b82f6;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .project-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff, #93c5fd, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-slide .mini-project-label {
+            display: inline-block;
+            padding: 6px 24px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #60a5fa;
+            font-weight: 600;
+            margin-bottom: 50px;
+        }
+
+        .title-slide .guide-section {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .title-slide .guide-name {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .student-grid {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .title-slide .student-item {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .title-slide .student-item strong {
+            display: block;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* ========== CONTENT LAYOUTS ========== */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.12);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .card-blue { border-left: 3px solid #3b82f6; }
+        .card-green { border-left: 3px solid #10b981; }
+        .card-purple { border-left: 3px solid #8b5cf6; }
+        .card-red { border-left: 3px solid #ef4444; }
+        .card-amber { border-left: 3px solid #f59e0b; }
+        .card-cyan { border-left: 3px solid #06b6d4; }
+
+        .card h4 {
+            font-size: 0.85rem;
+            color: #93c5fd;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card p, .card li {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .card ul { padding-left: 16px; }
+        .card ul li { margin-bottom: 4px; list-style: none; }
+        .card ul li::before { content: '▸ '; color: #3b82f6; font-weight: 700; }
+
+        /* ========== FEATURE BOXES ========== */
+        .feature-box {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 0.7rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* ========== TABLES ========== */
+        .data-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        .data-tbl th {
+            padding: 10px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            font-weight: 700;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.65rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .data-tbl td {
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.06);
+            color: #94a3b8;
+        }
+
+        .pk { color: #fbbf24; font-weight: 600; }
+        .fk { color: #f472b6; font-weight: 600; }
+
+        /* ========== CODE BLOCKS ========== */
+        .code-block {
+            background: rgba(5, 10, 20, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            padding: 18px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            overflow-x: auto;
+        }
+
+        .code-block .kw { color: #c084fc; font-weight: 600; }
+        .code-block .fn { color: #60a5fa; }
+        .code-block .str { color: #34d399; }
+        .code-block .cm { color: #475569; font-style: italic; }
+        .code-block .tbl { color: #fbbf24; }
+        .code-block .col { color: #f472b6; }
+
+        /* ========== ER DIAGRAM ========== */
+        .er-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .er-entity {
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .er-entity h5 {
+            font-size: 0.8rem;
+            color: #60a5fa;
+            margin-bottom: 8px;
+            font-weight: 700;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .er-entity .er-attr {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .er-entity .er-pk { color: #fbbf24; font-weight: 600; }
+
+        .er-rel {
+            color: #3b82f6;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-align: center;
+            min-width: 30px;
+        }
+
+        .er-line { color: #475569; font-size: 1.2rem; }
+
+        /* ========== FLOWCHART ========== */
+        .flowchart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+        }
+
+        .flow-step {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        .flow-arrow { color: #3b82f6; font-size: 1.2rem; }
+
+        /* ========== SCREENSHOT PLACEHOLDER ========== */
+        .screenshot {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px dashed rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #475569;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .screenshot-icon { font-size: 2.5rem; margin-bottom: 8px; opacity: 0.6; }
+        .screenshot-label { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+
+        /* ========== ADVANTAGES / LIMITATIONS ========== */
+        .adv-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .adv-icon {
+            font-size: 1rem;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .adv-text {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* ========== TECH BADGE ========== */
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 6px;
+            font-size: 0.72rem;
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        /* ========== BULLET LISTS ========== */
+        .bullet-list { list-style: none; }
+        .bullet-list li {
+            padding: 6px 0;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 70px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(15, 23, 42, 0.9);
+            color: #60a5fa;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.4s ease;
+            z-index: 200;
+        }
+
+        /* ========== THANK YOU SLIDE ========== */
+        .thank-you-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .thank-you-text {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #60a5fa, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        .content-area::-webkit-scrollbar { width: 4px; }
+        .content-area::-webkit-scrollbar-track { background: transparent; }
+        .content-area::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); border-radius: 2px; }
+
+        /* ========== SPEAKER NOTES (hidden, for reference) ========== */
+        .speaker-notes { display: none; }
+
+        /* ========== PRINT / PDF MODE ========== */
+        body.print-mode { overflow: auto; height: auto; }
+        body.print-mode .presentation { height: auto; }
+        body.print-mode .slide {
+            position: relative !important;
+            display: flex !important;
+            opacity: 1 !important;
+            transform: none !important;
+            page-break-after: always;
+            break-after: page;
+            height: 100vh;
+            min-height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+        }
+        body.print-mode .nav-controls,
+        body.print-mode .progress-bar { display: none !important; }
+
+        @media print {
+            body { overflow: visible; height: auto; background: #0a0e1a; }
+            .presentation { height: auto; }
+            .slide {
+                position: relative !important;
+                display: flex !important;
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always;
+                break-after: page;
+                height: 100vh;
+                min-height: 100vh;
+                max-height: 100vh;
+                overflow: hidden;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .nav-controls, .progress-bar { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation" id="presentation">
+
+<!-- ============================================ -->
+<!-- SLIDE 1: TITLE SLIDE -->
+<!-- ============================================ -->
+<div class="slide title-slide active" data-slide="1">
+    <div style="margin-bottom: 16px;">
+        <img src="college_logo.png" alt="Sapthagiri NPS University" style="width:300px;height:auto;margin:0 auto 14px;object-fit:contain;">
+        <div class="college-name">Sapthagiri NPS University</div>
+        <div class="dept-name">Department of Computer Science and Engineering</div>
+    </div>
+
+    <div class="mini-project-label">DBMS Mini Project</div>
+    <div class="project-title">Exam Hall Seating<br>Management System</div>
+
+    <p style="color:#64748b;font-size:0.8rem;margin-bottom:8px;margin-top:30px;">Under the Guidance of</p>
+    <p class="guide-name">Prof. Pavan Kumar Naik, Assistant Professor, Dept. of CSE</p>
+
+    <div class="student-grid">
+        <div class="student-item"><strong>Hemanth S</strong>SRN: 24SUUBECS0758</div>
+        <div class="student-item"><strong>Hemanth S</strong>SRN: 24SUUBECS0759</div>
+        <div class="student-item"><strong>Hemanth SG</strong>SRN: 24SUUBEC0760</div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Sapthagiri NPS University • Department of CSE</span>
+        <div class="slide-number">1</div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 2: INTRODUCTION -->
+<!-- ============================================ -->
+<div class="slide" data-slide="2">
+    <div class="slide-topbar">
+        <div class="college-info">
+            <div class="college-logo"><img src="college_logo.png" alt="Logo"></div>
+            <div><div style="font-weight:600;color:#94a3b8;">Sapthagiri NPS University</div><div class="dept-label">Department of CSE</div></div>
+        </div>
+    </div>
+
+    <div class="slide-title">Introduction</div>
+    <div class="slide-subtitle">Understanding the need for automated exam seating management</div>
+
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <div class="card card-blue" style="margin-bottom:16px;">
+                    <h4>📋 What is this System?</h4>
+                    <p>A web-based application designed to automate the process of managing exam hall seating arrangements in educational institutions. It replaces manual, error-prone methods with a digital, efficient solution.</p>
+                </div>
+                <div class="card card-green">
+                    <h4>🎯 Purpose</h4>
+                    <ul>
+                        <li>Automate seating allocation for exams</li>
+                        <li>Eliminate manual errors in hall assignments</li>
+                        <li>Ensure fair distribution of students across halls</li>
+                        <li>Generate printable seating reports instantly</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="card card-purple">
+                    <h4>❓ Why Do Colleges Need This?</h4>
+                    <ul>
+                        <li>Manual allocation is time-consuming and error-prone</li>
+                        <li>Difficulty in ensuring students from the same department don't sit together</li>
+                        <li>No centralized record of seating history</li>
+                        <li>Last-minute changes cause chaos without digital tools</li>
+                        <li>Transparency and auditability are difficult with paper-based systems</li>
+                    </ul>
+                </div>
+                <div style="margin-top:16px;padding:18px;background:rgba(59,130,246,0.05);border-radius:10px;border:1px solid rgba(59,130,246,0.1);">
+                    <div style="font-size:2.5rem;text-align:center;margin-bottom:6px;">🏫 → 💻 → ✅</div>
+                    <p style="text-align:center;font-size:0.72rem;color:#64748b;">From Manual Chaos to Digital Efficiency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Sapthagiri NPS University • Department of CSE</span>
+        <div class="slide-number">2</div>
+    </div>
+    <div class="speaker-notes">Explain what the system does, its purpose, and why manual methods fail in large institutions.</div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 3: PROJECT OVERVIEW -->
+<!-- ============================================ -->
+<div class="slide" data-slide="3">
+    <div class="slide-topbar">
+        <div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div>
+    </div>
+
+    <div class="slide-title">Project Overview</div>
+
+    <div class="content-area">
+        <div class="two-col" style="margin-bottom:20px;">
+            <div class="card card-blue">
+                <h4>👥 System Users</h4>
+                <ul>
+                    <li><strong>Administrator</strong> — Manages all data and generates seating</li>
+                    <li>Single admin login with secure authentication</li>
+                    <li>Full CRUD access to students, halls, subjects</li>
+                </ul>
+            </div>
+            <div class="card card-purple">
+                <h4>📦 Major Modules</h4>
+                <ul>
+                    <li>Admin Authentication System</li>
+                    <li>Student Management (CRUD)</li>
+                    <li>Hall Management (CRUD)</li>
+                    <li>Subject Management (CRUD)</li>
+                    <li>Automatic Seating Allocation</li>
+                    <li>Reports & Print Module</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <h3>🛠️ Technologies Used</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div class="tech-badge">🌐 HTML5</div>
+                    <div class="tech-badge">🎨 CSS3</div>
+                    <div class="tech-badge">⚡ JavaScript</div>
+                    <div class="tech-badge">🐘 PHP</div>
+                    <div class="tech-badge">🗄️ MySQL</div>
+                    <div class="tech-badge">📦 XAMPP</div>
+                </div>
+            </div>
+            <div>
+                <h3>✅ Expected Benefits</h3>
+                <ul class="bullet-list">
+                    <li>90% reduction in allocation time</li>
+                    <li>Zero manual calculation errors</li>
+                    <li>Automated department mixing</li>
+                    <li>Instant printable reports</li>
+                    <li>Centralized data management</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">3</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 4: PROBLEM DEFINITION -->
+<!-- ============================================ -->
+<div class="slide" data-slide="4">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+
+    <div class="slide-title">Problem Definition</div>
+    <div class="slide-subtitle">Challenges with traditional manual exam seating allocation</div>
+
+    <div class="content-area">
+        <div class="two-col" style="margin-bottom:24px;">
+            <div>
+                <div class="card card-red" style="margin-bottom:14px;">
+                    <h4>⚠️ Manual Process Issues</h4>
+                    <ul>
+                        <li>Hours spent creating seating plans by hand</li>
+                        <li>High risk of duplicate seat assignments</li>
+                        <li>Students from same department placed together</li>
+                        <li>No record keeping for future reference</li>
+                        <li>Difficulty handling last-minute changes</li>
+                    </ul>
+                </div>
+                <div class="card card-amber">
+                    <h4>🔍 Identified Problems</h4>
+                    <ul>
+                        <li><strong>Time-consuming</strong> — Manual allocation for 500+ students takes days</li>
+                        <li><strong>Error-prone</strong> — Human mistakes in seat numbering</li>
+                        <li><strong>Unfair</strong> — Same-department clustering enables malpractice</li>
+                        <li><strong>No audit trail</strong> — Paper records get lost easily</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>📊 Workflow: Manual vs Automated</h3>
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:0.7rem;color:#ef4444;font-weight:700;margin-bottom:8px;">❌ MANUAL PROCESS</div>
+                    <div class="flowchart">
+                        <div class="flow-step" style="border-color:rgba(239,68,68,0.3);color:#fca5a5;">Collect Lists</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step" style="border-color:rgba(239,68,68,0.3);color:#fca5a5;">Manual Count</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step" style="border-color:rgba(239,68,68,0.3);color:#fca5a5;">Paper Charts</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step" style="border-color:rgba(239,68,68,0.3);color:#fca5a5;">⚠️ Errors!</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.7rem;color:#10b981;font-weight:700;margin-bottom:8px;">✅ AUTOMATED PROCESS</div>
+                    <div class="flowchart">
+                        <div class="flow-step">Add Data</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Select Subject</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Auto Generate</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7;">✅ Print!</div>
+                    </div>
+                </div>
+
+                <div class="card card-green" style="margin-top:20px;">
+                    <h4>💡 Solution Needed</h4>
+                    <p>A web-based system that stores data in a relational database (MySQL), automatically interleaves students from different departments, respects hall capacities, and generates instant reports.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">4</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 5: ER DIAGRAM -->
+<!-- ============================================ -->
+<div class="slide" data-slide="5">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+
+    <div class="slide-title">ER Diagram</div>
+    <div class="slide-subtitle">Entity-Relationship model showing database structure</div>
+
+    <div class="content-area">
+        <!-- Row 1: ADMIN standalone -->
+        <div style="display:flex;justify-content:center;margin-bottom:12px;">
+            <div class="er-entity" style="border-color:rgba(251,191,36,0.4);">
+                <h5>ADMIN</h5>
+                <div class="er-attr">
+                    <div class="er-pk">🔑 id (PK)</div>
+                    <div>username</div>
+                    <div>password</div>
+                    <div>created_at</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: STUDENTS, HALLS, SUBJECTS feeding into SEATING -->
+        <div style="display:flex;align-items:flex-start;justify-content:center;gap:16px;flex-wrap:wrap;">
+            <div class="er-entity">
+                <h5>STUDENTS</h5>
+                <div class="er-attr">
+                    <div class="er-pk">🔑 id (PK)</div>
+                    <div>student_id</div>
+                    <div>name</div>
+                    <div>department</div>
+                    <div>year</div>
+                </div>
+            </div>
+
+            <div class="er-entity">
+                <h5>HALLS</h5>
+                <div class="er-attr">
+                    <div class="er-pk">🔑 id (PK)</div>
+                    <div>hall_name</div>
+                    <div>capacity</div>
+                </div>
+            </div>
+
+            <div class="er-entity" style="border-color:rgba(139,92,246,0.4);">
+                <h5>SUBJECTS</h5>
+                <div class="er-attr">
+                    <div class="er-pk">🔑 id (PK)</div>
+                    <div>sub_name</div>
+                    <div>exam_date</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arrows down -->
+        <div style="display:flex;justify-content:center;gap:100px;margin:8px 0;color:#3b82f6;font-size:0.75rem;font-weight:700;">
+            <div style="text-align:center;">1:M ↓</div>
+            <div style="text-align:center;">1:M ↓</div>
+            <div style="text-align:center;">1:M ↓</div>
+        </div>
+
+        <!-- Row 3: SEATING (junction) -->
+        <div style="display:flex;justify-content:center;margin-bottom:14px;">
+            <div class="er-entity" style="border-color:rgba(16,185,129,0.4);min-width:280px;">
+                <h5>SEATING (Junction Table)</h5>
+                <div class="er-attr">
+                    <div class="er-pk">🔑 id (PK)</div>
+                    <div style="color:#f472b6;">student_id (FK) → students</div>
+                    <div style="color:#f472b6;">hall_id (FK) → halls</div>
+                    <div style="color:#f472b6;">subject_id (FK) → subjects</div>
+                    <div>seat_number</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:20px;justify-content:center;">
+            <div class="tech-badge" style="background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2);color:#fbbf24;">🔑 Primary Key</div>
+            <div class="tech-badge" style="background:rgba(244,114,182,0.08);border-color:rgba(244,114,182,0.2);color:#f472b6;">🔗 Foreign Key</div>
+            <div class="tech-badge">1:M One-to-Many</div>
+        </div>
+    </div>
+
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">5</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 6: DATABASE DESIGN EXPLANATION -->
+<!-- ============================================ -->
+<div class="slide" data-slide="6">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Database Design</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <div class="card card-blue" style="margin-bottom:14px;">
+                    <h4>📊 Entities & Attributes</h4>
+                    <ul>
+                        <li><strong>Admin</strong> — Login credentials (bcrypt hashed)</li>
+                        <li><strong>Students</strong> — Roll number, name, department, year</li>
+                        <li><strong>Halls</strong> — Hall name and seating capacity</li>
+                        <li><strong>Subjects</strong> — Subject name and exam date</li>
+                        <li><strong>Seating</strong> — Links students to halls for each subject</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h4>🔗 Relationships</h4>
+                    <ul>
+                        <li><strong>Students → Seating</strong> (1:M) — One student, many exams</li>
+                        <li><strong>Halls → Seating</strong> (1:M) — One hall, many seats</li>
+                        <li><strong>Subjects → Seating</strong> (1:M) — One exam, many students</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="card card-purple" style="margin-bottom:14px;">
+                    <h4>🔑 Keys Used</h4>
+                    <ul>
+                        <li><strong>Primary Key</strong> — Auto-increment id in every table</li>
+                        <li><strong>Foreign Key</strong> — student_id, hall_id, subject_id in seating</li>
+                        <li><strong>UNIQUE</strong> — student_id, hall_name, (student + subject)</li>
+                        <li><strong>CHECK</strong> — year BETWEEN 1 AND 4, capacity > 0</li>
+                    </ul>
+                </div>
+                <div class="card card-amber">
+                    <h4>📐 Normalization</h4>
+                    <ul>
+                        <li><strong>1NF</strong> — All columns are atomic (no multi-valued fields)</li>
+                        <li><strong>2NF</strong> — No partial dependencies (single-column PKs)</li>
+                        <li><strong>3NF</strong> — No transitive dependencies (each table stores only its own data)</li>
+                    </ul>
+                    <p style="margin-top:8px;font-size:0.7rem;">Example: Student name is stored in <em>students</em> table only, not duplicated in <em>seating</em>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">6</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 7: TABLES -->
+<!-- ============================================ -->
+<div class="slide" data-slide="7">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Database Tables</div>
+    <div class="content-area">
+        <div class="two-col" style="gap:20px;">
+            <div>
+                <h3>👨‍🎓 Students Table</h3>
+                <table class="data-tbl" style="margin-bottom:18px;">
+                    <tr><th>Column</th><th>Type</th><th>Constraint</th></tr>
+                    <tr><td class="pk">id</td><td>INT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+                    <tr><td>student_id</td><td>VARCHAR(20)</td><td>UNIQUE, NOT NULL</td></tr>
+                    <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+                    <tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+                    <tr><td>year</td><td>INT</td><td>CHECK (1-4)</td></tr>
+                </table>
+                <h3>🏛️ Halls Table</h3>
+                <table class="data-tbl">
+                    <tr><th>Column</th><th>Type</th><th>Constraint</th></tr>
+                    <tr><td class="pk">id</td><td>INT</td><td>PRIMARY KEY</td></tr>
+                    <tr><td>hall_name</td><td>VARCHAR(100)</td><td>UNIQUE, NOT NULL</td></tr>
+                    <tr><td>capacity</td><td>INT</td><td>CHECK (> 0)</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>📚 Subjects Table</h3>
+                <table class="data-tbl" style="margin-bottom:18px;">
+                    <tr><th>Column</th><th>Type</th><th>Constraint</th></tr>
+                    <tr><td class="pk">id</td><td>INT</td><td>PRIMARY KEY</td></tr>
+                    <tr><td>sub_name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+                    <tr><td>exam_date</td><td>DATE</td><td>NOT NULL</td></tr>
+                </table>
+                <h3>💺 Seating Table</h3>
+                <table class="data-tbl" style="margin-bottom:18px;">
+                    <tr><th>Column</th><th>Type</th><th>Constraint</th></tr>
+                    <tr><td class="pk">id</td><td>INT</td><td>PRIMARY KEY</td></tr>
+                    <tr><td class="fk">student_id</td><td>INT</td><td>FK → students</td></tr>
+                    <tr><td class="fk">hall_id</td><td>INT</td><td>FK → halls</td></tr>
+                    <tr><td class="fk">subject_id</td><td>INT</td><td>FK → subjects</td></tr>
+                    <tr><td>seat_number</td><td>VARCHAR(10)</td><td>NOT NULL</td></tr>
+                </table>
+                <h3>🔐 Admin Table</h3>
+                <table class="data-tbl">
+                    <tr><th>Column</th><th>Type</th><th>Constraint</th></tr>
+                    <tr><td class="pk">id</td><td>INT</td><td>PRIMARY KEY</td></tr>
+                    <tr><td>username</td><td>VARCHAR(50)</td><td>UNIQUE</td></tr>
+                    <tr><td>password</td><td>VARCHAR(255)</td><td>bcrypt hash</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">7</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 8: TABLE RELATIONSHIPS -->
+<!-- ============================================ -->
+<div class="slide" data-slide="8">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Table Relationships</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3>🔗 Relationship Mapping</h3>
+                <table class="data-tbl" style="margin-bottom:20px;">
+                    <tr><th>Parent Table</th><th>Relation</th><th>Child Table</th><th>FK Column</th></tr>
+                    <tr><td>students</td><td style="color:#60a5fa;font-weight:700;">1 : M</td><td>seating</td><td class="fk">student_id</td></tr>
+                    <tr><td>halls</td><td style="color:#60a5fa;font-weight:700;">1 : M</td><td>seating</td><td class="fk">hall_id</td></tr>
+                    <tr><td>subjects</td><td style="color:#60a5fa;font-weight:700;">1 : M</td><td>seating</td><td class="fk">subject_id</td></tr>
+                </table>
+
+                <div class="card card-blue">
+                    <h4>📌 Key Points</h4>
+                    <ul>
+                        <li><strong>ON DELETE CASCADE</strong> — Deleting a student removes their seating records</li>
+                        <li><strong>UNIQUE constraint</strong> on (student_id, subject_id) prevents duplicate allocation</li>
+                        <li><strong>UNIQUE constraint</strong> on (hall_id, subject_id, seat_number) ensures no two students share a seat</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>📊 Relationship Diagram</h3>
+                <div style="background:rgba(15,23,42,0.6);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:24px;text-align:center;">
+                    <div style="display:flex;justify-content:space-around;margin-bottom:20px;">
+                        <div class="flow-step" style="min-width:90px;">STUDENTS</div>
+                        <div class="flow-step" style="min-width:90px;">HALLS</div>
+                        <div class="flow-step" style="min-width:90px;">SUBJECTS</div>
+                    </div>
+                    <div style="font-size:1.5rem;color:#3b82f6;margin:10px 0;">↓ 1:M &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ 1:M &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓ 1:M</div>
+                    <div style="margin-top:10px;">
+                        <div class="flow-step" style="min-width:200px;border-color:rgba(16,185,129,0.4);color:#6ee7b7;font-size:0.85rem;">📋 SEATING (Junction Table)</div>
+                    </div>
+                    <p style="margin-top:14px;font-size:0.7rem;color:#64748b;">Seating table acts as a <strong>junction table</strong> connecting all three entities</p>
+                </div>
+
+                <div class="card card-green" style="margin-top:14px;">
+                    <h4>🔄 Referential Integrity</h4>
+                    <p>All foreign keys enforce referential integrity — it is impossible to create a seating record for a non-existent student, hall, or subject.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">8</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 9: SQL CRUD -->
+<!-- ============================================ -->
+<div class="slide" data-slide="9">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">SQL Queries — CRUD Operations</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3>➕ INSERT (Create)</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">INSERT INTO</span> <span class="tbl">students</span><br>
+                    &nbsp;&nbsp;(<span class="col">student_id</span>, <span class="col">name</span>, <span class="col">department</span>, <span class="col">year</span>)<br>
+                    <span class="kw">VALUES</span><br>
+                    &nbsp;&nbsp;(<span class="str">'CSE001'</span>, <span class="str">'Aarav Sharma'</span>, <span class="str">'CSE'</span>, <span class="str">3</span>);
+                </div>
+                <h3>📖 SELECT (Read)</h3>
+                <div class="code-block">
+                    <span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">students</span><br>
+                    <span class="kw">WHERE</span> <span class="col">department</span> = <span class="str">'CSE'</span><br>
+                    <span class="kw">ORDER BY</span> <span class="col">name</span> <span class="kw">ASC</span>;
+                </div>
+            </div>
+            <div>
+                <h3>✏️ UPDATE (Modify)</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">UPDATE</span> <span class="tbl">halls</span><br>
+                    <span class="kw">SET</span> <span class="col">capacity</span> = <span class="str">40</span><br>
+                    <span class="kw">WHERE</span> <span class="col">id</span> = <span class="str">1</span>;
+                </div>
+                <h3>🗑️ DELETE (Remove)</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">DELETE FROM</span> <span class="tbl">students</span><br>
+                    <span class="kw">WHERE</span> <span class="col">id</span> = <span class="str">5</span>;<br><br>
+                    <span class="cm">-- CASCADE: Seating records</span><br>
+                    <span class="cm">-- automatically deleted too</span>
+                </div>
+                <div class="card card-blue">
+                    <h4>🛡️ Security Note</h4>
+                    <p>All queries use <strong>prepared statements</strong> with <code>bind_param()</code> to prevent SQL injection attacks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">9</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 10: ADVANCED SQL -->
+<!-- ============================================ -->
+<div class="slide" data-slide="10">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Advanced SQL Usage</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3>🔗 JOIN Query — Seating Report</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">SELECT</span><br>
+                    &nbsp;&nbsp;s.<span class="col">seat_number</span>,<br>
+                    &nbsp;&nbsp;st.<span class="col">student_id</span>, st.<span class="col">name</span>,<br>
+                    &nbsp;&nbsp;st.<span class="col">department</span>,<br>
+                    &nbsp;&nbsp;h.<span class="col">hall_name</span><br>
+                    <span class="kw">FROM</span> <span class="tbl">seating</span> s<br>
+                    <span class="kw">JOIN</span> <span class="tbl">students</span> st <span class="kw">ON</span> s.student_id = st.id<br>
+                    <span class="kw">JOIN</span> <span class="tbl">halls</span> h <span class="kw">ON</span> s.hall_id = h.id<br>
+                    <span class="kw">JOIN</span> <span class="tbl">subjects</span> sub <span class="kw">ON</span> s.subject_id = sub.id<br>
+                    <span class="kw">ORDER BY</span> h.hall_name, s.seat_number;
+                </div>
+                <h3>📊 Aggregate — Dashboard Stats</h3>
+                <div class="code-block">
+                    <span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total<br>
+                    <span class="kw">FROM</span> <span class="tbl">students</span>;<br><br>
+                    <span class="kw">SELECT</span> <span class="fn">SUM</span>(<span class="col">capacity</span>) <span class="kw">AS</span> seats<br>
+                    <span class="kw">FROM</span> <span class="tbl">halls</span>;
+                </div>
+            </div>
+            <div>
+                <h3>🔍 Search Query</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">students</span><br>
+                    <span class="kw">WHERE</span> <span class="col">name</span> <span class="kw">LIKE</span> <span class="str">'%Sharma%'</span><br>
+                    &nbsp;&nbsp;<span class="kw">OR</span> <span class="col">student_id</span> <span class="kw">LIKE</span> <span class="str">'%CSE%'</span>;
+                </div>
+                <h3>🔄 Transaction — Batch Insert</h3>
+                <div class="code-block" style="margin-bottom:16px;">
+                    <span class="kw">BEGIN</span>;<br><br>
+                    <span class="kw">INSERT INTO</span> <span class="tbl">seating</span> (...) <span class="kw">VALUES</span> (...);<br>
+                    <span class="kw">INSERT INTO</span> <span class="tbl">seating</span> (...) <span class="kw">VALUES</span> (...);<br>
+                    <span class="cm">-- ... 20 more inserts ...</span><br><br>
+                    <span class="kw">COMMIT</span>; <span class="cm">-- All succeed, or...</span><br>
+                    <span class="kw">ROLLBACK</span>; <span class="cm">-- All fail together</span>
+                </div>
+                <div class="card card-purple">
+                    <h4>💡 ACID Compliance</h4>
+                    <p>Transactions ensure <strong>Atomicity</strong> — seating generation either completes fully or rolls back entirely. No partial data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">10</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 11: UI - Login/Dashboard -->
+<!-- ============================================ -->
+<div class="slide" data-slide="11">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">User Interface — Login & Dashboard</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3>🔐 Login Page</h3>
+                <div class="screenshot" style="margin-bottom:16px;">
+                    <div class="screenshot-icon">🔒</div>
+                    <div class="screenshot-label">Login Screen Screenshot</div>
+                    <div style="font-size:0.65rem;color:#475569;margin-top:6px;">Secure admin authentication with bcrypt password hashing</div>
+                </div>
+                <div class="card card-blue">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Animated gradient background with floating particles</li>
+                        <li>Glassmorphism card design</li>
+                        <li>Client-side + server-side validation</li>
+                        <li>Session-based authentication</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>📊 Admin Dashboard</h3>
+                <div class="screenshot" style="margin-bottom:16px;">
+                    <div class="screenshot-icon">📊</div>
+                    <div class="screenshot-label">Dashboard Screenshot</div>
+                    <div style="font-size:0.65rem;color:#475569;margin-top:6px;">Real-time stats with quick action navigation</div>
+                </div>
+                <div class="card card-green">
+                    <h4>Dashboard Elements</h4>
+                    <ul>
+                        <li>4 stat cards (Students, Halls, Subjects, Allocated)</li>
+                        <li>Quick action navigation tiles</li>
+                        <li>Responsive sidebar with active state</li>
+                        <li>Real-time data from MySQL queries</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">11</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 12: UI - Management Screens -->
+<!-- ============================================ -->
+<div class="slide" data-slide="12">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Management Screens</div>
+    <div class="content-area">
+        <div class="three-col" style="margin-bottom:20px;">
+            <div>
+                <div class="screenshot" style="height:140px;margin-bottom:12px;">
+                    <div class="screenshot-icon">👨‍🎓</div>
+                    <div class="screenshot-label">Student Management</div>
+                </div>
+                <div class="card card-blue">
+                    <h4>Students Module</h4>
+                    <ul><li>Add / Edit / Delete students</li><li>Searchable data table</li><li>Department & year filters</li></ul>
+                </div>
+            </div>
+            <div>
+                <div class="screenshot" style="height:140px;margin-bottom:12px;">
+                    <div class="screenshot-icon">🏛️</div>
+                    <div class="screenshot-label">Hall Management</div>
+                </div>
+                <div class="card card-green">
+                    <h4>Halls Module</h4>
+                    <ul><li>Add / Edit / Delete halls</li><li>Capacity management</li><li>Capacity badges</li></ul>
+                </div>
+            </div>
+            <div>
+                <div class="screenshot" style="height:140px;margin-bottom:12px;">
+                    <div class="screenshot-icon">📚</div>
+                    <div class="screenshot-label">Subject Management</div>
+                </div>
+                <div class="card card-purple">
+                    <h4>Subjects Module</h4>
+                    <ul><li>Add / Edit / Delete subjects</li><li>Exam date scheduling</li><li>Linked to seating</li></ul>
+                </div>
+            </div>
+        </div>
+        <div class="card card-cyan">
+            <h4>📱 Responsive Design</h4>
+            <p>All screens are fully responsive. On mobile devices, the sidebar collapses into a hamburger menu, tables become horizontally scrollable, and form layouts stack vertically for optimal usability on any screen size.</p>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">12</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 13: INNOVATION -->
+<!-- ============================================ -->
+<div class="slide" data-slide="13">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Innovation — Seating Algorithm</div>
+    <div class="content-area">
+        <div class="two-col" style="margin-bottom:20px;">
+            <div>
+                <h3>🧠 Department Interleaving Algorithm</h3>
+                <div class="card card-blue" style="margin-bottom:14px;">
+                    <h4>How It Works</h4>
+                    <ul>
+                        <li><strong>Step 1:</strong> Group all students by department</li>
+                        <li><strong>Step 2:</strong> Round-robin pick from each department</li>
+                        <li><strong>Step 3:</strong> Result: CSE → ECE → EEE → MECH → CSE...</li>
+                        <li><strong>Step 4:</strong> Distribute across halls by capacity</li>
+                        <li><strong>Step 5:</strong> Assign unique seat numbers</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h4>🎯 Why This Matters</h4>
+                    <p>Students from the <strong>same department never sit adjacent</strong> to each other, reducing the risk of malpractice during examinations.</p>
+                </div>
+            </div>
+            <div>
+                <h3>📋 Interleaving Example</h3>
+                <div class="code-block" style="margin-bottom:14px;">
+                    <span class="cm">// Before interleaving:</span><br>
+                    CSE: [A1, A2, A3]<br>
+                    ECE: [B1, B2]<br>
+                    EEE: [C1, C2, C3]<br><br>
+                    <span class="cm">// After round-robin interleaving:</span><br>
+                    <span class="str">A1 → B1 → C1 → A2 → B2 → C2 → A3 → C3</span><br><br>
+                    <span class="cm">// Seat assignment:</span><br>
+                    H1-S001: <span class="tbl">A1(CSE)</span><br>
+                    H1-S002: <span class="col">B1(ECE)</span><br>
+                    H1-S003: <span class="fn">C1(EEE)</span><br>
+                    H1-S004: <span class="tbl">A2(CSE)</span> ...
+                </div>
+                <div class="card card-purple">
+                    <h4>🔒 Transaction Safety</h4>
+                    <p>All inserts use <strong>BEGIN / COMMIT / ROLLBACK</strong>. If any seat fails to insert, the entire allocation rolls back — ensuring data consistency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">13</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 14: ADDITIONAL FEATURES -->
+<!-- ============================================ -->
+<div class="slide" data-slide="14">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Additional Features</div>
+    <div class="content-area">
+        <div class="three-col" style="margin-bottom:16px;">
+            <div class="feature-box"><div class="feature-icon">📊</div><div class="feature-title">Live Dashboard</div><div class="feature-desc">Real-time stats fetched from database with animated cards</div></div>
+            <div class="feature-box"><div class="feature-icon">📱</div><div class="feature-title">Responsive Design</div><div class="feature-desc">Works on desktop, tablet, and mobile devices</div></div>
+            <div class="feature-box"><div class="feature-icon">🔔</div><div class="feature-title">Toast Notifications</div><div class="feature-desc">Animated popup alerts for success & error messages</div></div>
+        </div>
+        <div class="three-col" style="margin-bottom:16px;">
+            <div class="feature-box"><div class="feature-icon">🔐</div><div class="feature-title">Secure Login</div><div class="feature-desc">Bcrypt password hashing with session management</div></div>
+            <div class="feature-box"><div class="feature-icon">🖨️</div><div class="feature-title">Print Reports</div><div class="feature-desc">Print-optimized CSS for clean paper output</div></div>
+            <div class="feature-box"><div class="feature-icon">🔍</div><div class="feature-title">Live Search</div><div class="feature-desc">Instant client-side table filtering as you type</div></div>
+        </div>
+        <div class="three-col">
+            <div class="feature-box"><div class="feature-icon">⚠️</div><div class="feature-title">Delete Confirmation</div><div class="feature-desc">Modal dialog prevents accidental data deletion</div></div>
+            <div class="feature-box"><div class="feature-icon">✅</div><div class="feature-title">Form Validation</div><div class="feature-desc">Client-side + server-side validation on all forms</div></div>
+            <div class="feature-box"><div class="feature-icon">🛡️</div><div class="feature-title">SQL Injection Prevention</div><div class="feature-desc">Prepared statements with bind_param() throughout</div></div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">14</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 15: OUTPUT SCREENS -->
+<!-- ============================================ -->
+<div class="slide" data-slide="15">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Output — Seating Arrangement</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3>💺 Generated Seating</h3>
+                <div class="screenshot" style="margin-bottom:14px;min-height:200px;">
+                    <div class="screenshot-icon">💺</div>
+                    <div class="screenshot-label">Seating Arrangement Screenshot</div>
+                    <div style="font-size:0.65rem;color:#475569;margin-top:4px;">Hall-wise allocation with seat numbers</div>
+                </div>
+                <div class="card card-blue">
+                    <h4>What This Screen Shows</h4>
+                    <ul>
+                        <li>Subject selection dropdown</li>
+                        <li>Generate / Clear buttons</li>
+                        <li>Hall-wise tables with student details</li>
+                        <li>Seat numbers in H1-S001 format</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>📋 Hall-wise Report</h3>
+                <div class="screenshot" style="margin-bottom:14px;min-height:200px;">
+                    <div class="screenshot-icon">🖨️</div>
+                    <div class="screenshot-label">Print Report Screenshot</div>
+                    <div style="font-size:0.65rem;color:#475569;margin-top:4px;">Printer-friendly layout for distribution</div>
+                </div>
+                <div class="card card-green">
+                    <h4>Report Features</h4>
+                    <ul>
+                        <li>Clean print-friendly layout</li>
+                        <li>No sidebar/buttons in print view</li>
+                        <li>Zebra-striped rows for readability</li>
+                        <li>Auto-generated timestamp footer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">15</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 16: SEARCH & FLOW -->
+<!-- ============================================ -->
+<div class="slide" data-slide="16">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Search Output & System Flow</div>
+    <div class="content-area">
+        <div class="two-col" style="margin-bottom:20px;">
+            <div>
+                <h3>🔍 Student Seat Search</h3>
+                <div class="screenshot" style="margin-bottom:14px;">
+                    <div class="screenshot-icon">🔍</div>
+                    <div class="screenshot-label">Search Results Screenshot</div>
+                </div>
+                <div class="card card-blue">
+                    <h4>Search Capability</h4>
+                    <p>Search by Student ID or Name. Results show all seat allocations across every subject — which hall, which seat, which exam date.</p>
+                </div>
+            </div>
+            <div>
+                <h3>📊 Complete System Flow</h3>
+                <div style="background:rgba(15,23,42,0.6);border:1px solid rgba(59,130,246,0.12);border-radius:12px;padding:20px;">
+                    <div class="flowchart" style="flex-direction:column;gap:10px;">
+                        <div class="flow-step" style="width:200px;">🔐 Admin Login</div>
+                        <div class="flow-arrow" style="transform:rotate(90deg);">→</div>
+                        <div class="flow-step" style="width:200px;">📊 Dashboard</div>
+                        <div class="flow-arrow" style="transform:rotate(90deg);">→</div>
+                        <div class="flow-step" style="width:200px;">📝 Add Students / Halls / Subjects</div>
+                        <div class="flow-arrow" style="transform:rotate(90deg);">→</div>
+                        <div class="flow-step" style="width:200px;">⚡ Generate Seating</div>
+                        <div class="flow-arrow" style="transform:rotate(90deg);">→</div>
+                        <div class="flow-step" style="width:200px;border-color:rgba(16,185,129,0.4);color:#6ee7b7;">🖨️ View & Print Reports</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">16</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 17: ADVANTAGES & LIMITATIONS -->
+<!-- ============================================ -->
+<div class="slide" data-slide="17">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Advantages & Limitations</div>
+    <div class="content-area">
+        <div class="two-col">
+            <div>
+                <h3 style="color:#34d399;">✅ Advantages</h3>
+                <div class="adv-item"><div class="adv-icon">⚡</div><div class="adv-text"><strong>Faster Allocation</strong> — Generates seating for hundreds of students in seconds</div></div>
+                <div class="adv-item"><div class="adv-icon">🎯</div><div class="adv-text"><strong>Improved Accuracy</strong> — Zero chance of duplicate or missing seat assignments</div></div>
+                <div class="adv-item"><div class="adv-icon">🔀</div><div class="adv-text"><strong>Department Mixing</strong> — Automatically prevents same-department clustering</div></div>
+                <div class="adv-item"><div class="adv-icon">📉</div><div class="adv-text"><strong>Reduced Manual Work</strong> — No spreadsheets or paper charts needed</div></div>
+                <div class="adv-item"><div class="adv-icon">🗄️</div><div class="adv-text"><strong>Centralized Data</strong> — All records in MySQL for easy retrieval</div></div>
+                <div class="adv-item"><div class="adv-icon">🖨️</div><div class="adv-text"><strong>Instant Reports</strong> — Print-ready reports generated in one click</div></div>
+                <div class="adv-item"><div class="adv-icon">🔐</div><div class="adv-text"><strong>Secure Access</strong> — Password hashing and session-based authentication</div></div>
+            </div>
+            <div>
+                <h3 style="color:#fca5a5;">⚠️ Limitations</h3>
+                <div class="adv-item"><div class="adv-icon">💾</div><div class="adv-text"><strong>Requires XAMPP Setup</strong> — Needs Apache + MySQL to be running locally</div></div>
+                <div class="adv-item"><div class="adv-icon">🌐</div><div class="adv-text"><strong>Local Hosting Only</strong> — Currently not deployed on a cloud server</div></div>
+                <div class="adv-item"><div class="adv-icon">👤</div><div class="adv-text"><strong>Single Admin</strong> — No multi-user or role-based access control</div></div>
+                <div class="adv-item"><div class="adv-icon">📊</div><div class="adv-text"><strong>Limited Analytics</strong> — No charts or historical data visualization</div></div>
+                <div class="adv-item"><div class="adv-icon">📱</div><div class="adv-text"><strong>No Mobile App</strong> — Only accessible through a web browser</div></div>
+                <div style="margin-top:24px;padding:18px;background:rgba(59,130,246,0.06);border-radius:10px;border:1px solid rgba(59,130,246,0.1);">
+                    <p style="font-size:0.75rem;color:#64748b;text-align:center;">These limitations represent <strong>opportunities for future enhancement</strong> rather than fundamental design flaws.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">17</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 18: CONCLUSION -->
+<!-- ============================================ -->
+<div class="slide" data-slide="18">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Conclusion</div>
+    <div class="content-area" style="display:flex;align-items:center;">
+        <div class="two-col">
+            <div>
+                <div class="card card-blue" style="margin-bottom:16px;">
+                    <h4>🎯 Objective Achieved</h4>
+                    <p>Successfully developed a full-stack web application that automates exam hall seating management, eliminating the need for manual, error-prone processes.</p>
+                </div>
+                <div class="card card-green" style="margin-bottom:16px;">
+                    <h4>🔧 Problem Solved</h4>
+                    <p>The system addresses critical challenges — time-consuming allocation, human errors, same-department clustering, and lack of digital record-keeping.</p>
+                </div>
+                <div class="card card-purple">
+                    <h4>💡 Key Takeaway</h4>
+                    <p>This project demonstrates practical application of DBMS concepts including normalization, referential integrity, ACID transactions, indexing, and prepared statements in a real-world scenario.</p>
+                </div>
+            </div>
+            <div>
+                <h3>📊 Project Summary</h3>
+                <table class="data-tbl" style="margin-bottom:20px;">
+                    <tr><th>Metric</th><th>Value</th></tr>
+                    <tr><td>Total Files</td><td style="color:#60a5fa;font-weight:700;">25+</td></tr>
+                    <tr><td>Database Tables</td><td style="color:#60a5fa;font-weight:700;">5</td></tr>
+                    <tr><td>CRUD Modules</td><td style="color:#60a5fa;font-weight:700;">3</td></tr>
+                    <tr><td>CSS Lines</td><td style="color:#60a5fa;font-weight:700;">1,100+</td></tr>
+                    <tr><td>Pages</td><td style="color:#60a5fa;font-weight:700;">13</td></tr>
+                    <tr><td>Action Handlers</td><td style="color:#60a5fa;font-weight:700;">6</td></tr>
+                </table>
+                <div style="padding:20px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:10px;text-align:center;">
+                    <div style="font-size:2rem;margin-bottom:6px;">✅</div>
+                    <p style="font-size:0.8rem;color:#6ee7b7;font-weight:600;">Project Successfully Completed</p>
+                    <p style="font-size:0.7rem;color:#64748b;">Ready for practical deployment in educational institutions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">18</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 19: FUTURE SCOPE -->
+<!-- ============================================ -->
+<div class="slide" data-slide="19">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">Future Scope</div>
+    <div class="slide-subtitle">Planned enhancements for next versions of the system</div>
+    <div class="content-area">
+        <div class="three-col" style="margin-bottom:20px;">
+            <div class="feature-box"><div class="feature-icon">📱</div><div class="feature-title">Mobile Application</div><div class="feature-desc">Android/iOS app for students to check their seat allocation on the go</div></div>
+            <div class="feature-box"><div class="feature-icon">🤖</div><div class="feature-title">Smart Optimization</div><div class="feature-desc">Advanced algorithms for optimal seat distribution based on multiple constraints</div></div>
+            <div class="feature-box"><div class="feature-icon">☁️</div><div class="feature-title">Cloud Database</div><div class="feature-desc">Migrate to cloud-hosted MySQL for accessibility from anywhere</div></div>
+        </div>
+        <div class="three-col" style="margin-bottom:20px;">
+            <div class="feature-box"><div class="feature-icon">📊</div><div class="feature-title">Analytics Dashboard</div><div class="feature-desc">Charts and graphs showing allocation trends, department distribution, hall usage</div></div>
+            <div class="feature-box"><div class="feature-icon">📧</div><div class="feature-title">Email / SMS Alerts</div><div class="feature-desc">Automated notifications to students with their seat assignments before exams</div></div>
+            <div class="feature-box"><div class="feature-icon">🔲</div><div class="feature-title">QR Code Verification</div><div class="feature-desc">Generate QR codes for each student's seat — scan at exam hall entry for verification</div></div>
+        </div>
+        <div class="two-col">
+            <div class="feature-box"><div class="feature-icon">👥</div><div class="feature-title">Multi-Role Access</div><div class="feature-desc">Separate roles for Admin, Faculty, Exam Controller with different permission levels</div></div>
+            <div class="feature-box"><div class="feature-icon">📋</div><div class="feature-title">Bulk CSV Import</div><div class="feature-desc">Upload student and subject lists from Excel/CSV files for faster data entry</div></div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">19</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 20: REFERENCES -->
+<!-- ============================================ -->
+<div class="slide" data-slide="20">
+    <div class="slide-topbar"><div class="college-info"><img src="college_logo.png" alt="Sapthagiri NPS University" style="height:36px;width:auto;object-fit:contain;"></div></div>
+    <div class="slide-title">References</div>
+    <div class="content-area" style="display:flex;align-items:center;">
+        <div class="two-col">
+            <div>
+                <h3>📚 Textbooks</h3>
+                <div class="card card-blue" style="margin-bottom:14px;">
+                    <ul>
+                        <li>"Database System Concepts" — Abraham Silberschatz, Henry F. Korth, S. Sudarshan (7th Edition)</li>
+                        <li>"Fundamentals of Database Systems" — Ramez Elmasri, Shamkant B. Navathe (7th Edition)</li>
+                        <li>"Database Management Systems" — Raghu Ramakrishnan, Johannes Gehrke</li>
+                    </ul>
+                </div>
+                <h3>🌐 Online Documentation</h3>
+                <div class="card card-green">
+                    <ul>
+                        <li>MySQL Official Documentation — dev.mysql.com/doc</li>
+                        <li>PHP Official Documentation — php.net/manual</li>
+                        <li>W3Schools — w3schools.com</li>
+                        <li>MDN Web Docs — developer.mozilla.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>🛠️ Tools & Technologies</h3>
+                <div class="card card-purple" style="margin-bottom:14px;">
+                    <ul>
+                        <li>XAMPP — Apache + MySQL + PHP Stack</li>
+                        <li>phpMyAdmin — Database Management</li>
+                        <li>Visual Studio Code — Code Editor</li>
+                        <li>Google Chrome DevTools — Testing & Debugging</li>
+                    </ul>
+                </div>
+                <h3>📖 Web Standards</h3>
+                <div class="card card-amber">
+                    <ul>
+                        <li>HTML5 Specification — html.spec.whatwg.org</li>
+                        <li>CSS3 Specification — w3.org/Style/CSS</li>
+                        <li>JavaScript (ECMAScript) — ecma-international.org</li>
+                        <li>SQL Standard (ISO/IEC 9075)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer"><span>Sapthagiri NPS University • Department of CSE</span><div class="slide-number">20</div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 21: THANK YOU -->
+<!-- ============================================ -->
+<div class="slide thank-you-slide" data-slide="21">
+    <div style="margin-bottom:30px;">
+        <img src="college_logo.png" alt="Sapthagiri NPS University" style="width:280px;height:auto;margin:0 auto 20px;object-fit:contain;">
+    </div>
+    <div class="thank-you-text">THANK YOU</div>
+    <p style="color:#64748b;font-size:1rem;margin-bottom:8px;letter-spacing:1px;">Questions & Discussion</p>
+    <p style="color:#475569;font-size:0.8rem;margin-bottom:40px;">We welcome your queries and feedback</p>
+
+    <div style="display:flex;gap:30px;justify-content:center;flex-wrap:wrap;">
+        <div class="tech-badge" style="padding:10px 20px;">🎓 Sapthagiri NPS University</div>
+        <div class="tech-badge" style="padding:10px 20px;">💻 Department of CSE</div>
+        <div class="tech-badge" style="padding:10px 20px;">📅 2025-26</div>
+    </div>
+
+    <div class="slide-footer">
+        <span>Sapthagiri NPS University • Department of CSE</span>
+        <div class="slide-number">21</div>
+    </div>
+</div>
+
+</div><!-- /presentation -->
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()" title="Previous (←)">◀</button>
+    <button class="nav-btn" onclick="nextSlide()" title="Next (→)">▶</button>
+    <button class="nav-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶</button>
+    <button class="nav-btn" onclick="printPDF()" title="Save as PDF (P)" style="font-size:0.8rem;">PDF</button>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+
+    function showSlide(n) {
+        if (n < 1 || n > total) return;
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        current = n;
+        const slide = document.querySelector(`[data-slide="${n}"]`);
+        slide.classList.add('active');
+        document.getElementById('progressBar').style.width = ((n / total) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+    }
+
+    function printPDF() {
+        document.body.classList.add('print-mode');
+        setTimeout(() => {
+            window.print();
+            document.body.classList.remove('print-mode');
+        }, 300);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        if (e.key === 'p' || e.key === 'P') printPDF();
+        if (e.key === 'Home') showSlide(1);
+        if (e.key === 'End') showSlide(total);
+    });
+
+    // Mouse click navigation (left half = prev, right half = next)
+    document.querySelector('.presentation').addEventListener('click', (e) => {
+        if (e.target.closest('.nav-controls') || e.target.closest('button') || e.target.closest('a')) return;
+        if (e.clientX < window.innerWidth / 3) prevSlide();
+        else nextSlide();
+    });
+
+    showSlide(1);
+</script>
+
+</body>
+</html>
